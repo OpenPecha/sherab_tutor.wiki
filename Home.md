@@ -85,3 +85,39 @@ or
 * Just pull the latest images & run the upgrade command
 
 `tutor local upgrade`
+
+# Launching Open edX with Tutor: Process & Container Management
+
+## 1. Configuration & Initialization
+- If not configured, `tutor local launch` prompts for LMS/CMS domains, email, language, and HTTPS settings.
+- Saves settings in `config.yml` and generates environment files (`~/.local/share/tutor/env`).
+- Downloads required Docker images for Open edX services.
+
+## 2. Starting Docker Containers (`tutor local start`)
+Tutor launches multiple Docker containers, including:
+
+- **MySQL Container**: Stores relational data (users, courses, enrollments).
+- **MongoDB Container**: Stores some Open edX data (older versions).
+- **Caddy (Proxy) Container**: Routes requests to LMS/CMS and manages HTTPS.
+- **LMS Container**: Runs the Open edX Learning Management System.
+- **CMS (Studio) Container**: Handles course authoring.
+- **Celery Workers**: Executes background tasks (emails, grading, etc.).
+- **Message Broker (RabbitMQ/Redis)**: Manages task queues for Celery.
+- **Cache (Redis/Memcached)**: Caches data for performance.
+- **Search Engine (Elasticsearch/OpenSearch/MeiliSearch)**: Enables content search.
+- **SMTP (Optional)**: Handles email notifications (or logs them if not configured).
+
+Additional services like e-commerce and analytics require plugins.
+
+## 3. Initialization (`tutor local do init`)
+- Runs database migrations, seeds data, and creates initial user accounts.
+- Must be executed after the first startup.
+
+## 4. Ongoing Management
+- **Check Status**: `tutor local status`
+- **Stop Containers**: `tutor local stop`
+- **Restart Containers**: `tutor local restart`
+- **View Logs**: `tutor local logs` (or `tutor local logs <service>`)
+- **Run Django Commands**: `tutor local run lms ./manage.py <command>`
+
+Tutor simplifies Open edX deployment by managing all services as Docker containers, making scaling, migration, and maintenance easier.
