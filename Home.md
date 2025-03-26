@@ -121,3 +121,31 @@ Additional services like e-commerce and analytics require plugins.
 - **Run Django Commands**: `tutor local run lms ./manage.py <command>`
 
 Tutor simplifies Open edX deployment by managing all services as Docker containers, making scaling, migration, and maintenance easier.
+
+# Tutor Plugins and Customizations
+
+**Overview**  
+Tutor’s plugin system lets you extend or modify Open edX functionality without changing the core code. Plugins can be as simple as a single Python file or a full Python package installed via pip.
+
+**How It Works**  
+- **Hook-Based Integration:**  
+  Plugins register functions at specific hook points (in Dockerfiles, configuration files, etc.) to inject or modify settings.
+- **Isolation and Portability:**  
+  Customizations remain separate from Tutor’s core. When you upgrade Tutor, the plugins are re-applied automatically.
+- **Common Use Cases:**  
+  - Adding extra Python packages (e.g., custom XBlocks)  
+  - Changing LMS settings (e.g., disabling public account registration)  
+  - Adding new Docker services or extending Docker Compose files  
+  - Custom theming (e.g., applying a community-provided theme)
+
+**Usage**  
+- **Listing Plugins:**  
+  Run `tutor plugins list` to see available plugins.
+- **Enabling Plugins:**  
+  Use `tutor plugins enable <plugin-name>` to enable a plugin.
+- **Applying Changes:**  
+  After enabling, run `tutor local start` or `tutor local rebuild` to apply the changes.
+
+**Benefits**  
+- **Upgrade Safe:** Your customizations persist through upgrades without manual rework.
+- **Modular and Shareable:** Plugins are easily distributed and can be enabled or disabled as needed.
