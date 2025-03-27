@@ -90,7 +90,7 @@ or
 
 ## 1. Configuration & Initialization
 - If not configured, `tutor local launch` prompts for LMS/CMS domains, email, language, and HTTPS settings.
-- Saves settings in `config.yml` and generates environment files (`~/.local/share/tutor/env`).
+- Saves settings in `config.yml` and generates environment files (`~/.local/share/tutor/env`) in ubuntu and in (`~/Library/Application Support/tutor/env`) in macOS
 - Downloads required Docker images for Open edX services.
 
 ## 2. Starting Docker Containers (`tutor local start`)
